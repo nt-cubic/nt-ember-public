@@ -25,3 +25,13 @@ A short conversation can leave more VRAM available for resident experts. As the 
 ## Prefill and follow-up turns use different paths
 
 Prefill overlaps weight transfers with GPU computation. The measured 14,392-token prompt ran at 2,824–3,069 tokens/s with the model loaded. For a follow-up, EMBER can reuse a matching prefix and process the remaining tokens. A follow-up adding 470 tokens took 1.90–1.95 s to first output. [Performance measurements](results/performance-summary.csv)
+
+## December 2026 update
+
+Recent engineering work focused on tightening overlap across the GPU, PCIe, CPU, and NVMe paths while keeping Exact mode bit-identical:
+
+- **Proactive expert prefetching** overlaps predicted cold-expert transfers with attention computation without polluting the main VRAM cache.
+- **Tighter multi-token speculation and kernel fusion** reduce per-pass launch overhead, activation traffic, and host-side scheduling latency on Windows 11 and Blackwell GPUs.
+- **Persistent disk prefix caching** restores common system-prompt prefixes across restarts in 1–2 ms, and a new **Asym** tier preserves exactness on anchor tokens while accelerating draft verification.
+
+Together, these changes lifted 10-turn agent decode to **67.7 hot / 68.3 median tokens/s** in Exact mode, **73.3 tokens/s** in Asym mode, and **87.1 hot / 88.0 median tokens/s** in Turbo mode (with individual tool turns reaching **161.8 tokens/s**).

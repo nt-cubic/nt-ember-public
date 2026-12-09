@@ -9,3 +9,8 @@ date,engine,configuration,routing,speculation,observation,hot_decode_tps,all_dec
 2026-11-22,EMBER,Faster,lossy,enabled,2,80.33,,
 2026-11-22,EMBER,Turbo,lossy,enabled,1,84.08,,
 2026-11-22,EMBER,Turbo,lossy,enabled,2,83.57,,
+2026-12-08,EMBER,Asym,anchor_exact,enabled,1,73.26,73.04,
+2026-12-08,EMBER,Ultra,lossy,enabled,1,91.46,90.68,
+2026-12-09,EMBER,Exact_dec2026,exact,enabled,1,67.68,67.02,5672
+2026-12-09,EMBER,Turbo_dec2026,lossy,enabled,1,87.05,86.61,6388
+2026-12-09,EMBER,Turbo_dec2026,lossy,enabled,2,83.12,82.55,7580

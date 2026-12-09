@@ -24,9 +24,17 @@ The performance discussion covers the trade-offs between CPU execution, expert r
 
 ### Short-prompt generation by output type
 
-Table generation reached **127 tokens/s** on one RTX 5090 using Turbo mode and greedy decoding.
+In the December 2026 build (greedy decoding, thinking off), short-prompt throughput on one RTX 5090 reached:
 
-![Short-prompt decode throughput in Turbo mode. Tables 127, JSON 112, code 88–95, and prose 66–67 tokens/s.](figures/fig05-short-prompts.svg)
+| Mode | 1–100 Square Table | 50-item JSON | 30-line Structured Edit |
+| --- | --- | --- | --- |
+| **Exact** (100% bit-exact) | **117.3 tokens/s** | **115.5 tokens/s** | **100.0 tokens/s** |
+| **Turbo** | **133.5 tokens/s** | **141.2 tokens/s** | **126.3 tokens/s** |
+| **Ultra** | **141.3 tokens/s** | **151.6 tokens/s** | **162.2 tokens/s** |
+
+*(Historical November 2026 baseline chart below: Turbo reached 127 tokens/s on tables and 112 tokens/s on JSON.)*
+
+![Short-prompt decode throughput in Turbo mode (Nov 2026 baseline). Tables 127, JSON 112, code 88–95, and prose 66–67 tokens/s.](figures/fig05-short-prompts.svg)
 
 ### Long-context decoding
 
@@ -36,11 +44,15 @@ On the same Windows 11 workstation with one RTX 5090 and 128 GB of RAM, EMBER re
 
 ### Agent and prefill workloads
 
-| Workload | EMBER result |
-| --- | --- |
-| 10 turns with tool calls and sampling, warm decode over turns 2–10 | 58–64 tokens/s in Exact mode. Turbo averaged 83.8 tokens/s across two runs |
-| 14,392-token prompt with the model already loaded | 2,824–3,069 prefill tokens/s |
-| 470 new tokens appended to a reused context | 1.90–1.95 s to first output |
+| Workload | EMBER result (Dec 2026) | Nov 2026 baseline |
+| --- | --- | --- |
+| 10 turns with tool calls, thinking on, sampling, warm decode over turns 2–10 — **Exact** | **67.7 hot / 68.3 median tokens/s** (tool turns up to 93.1) | 58–64 tokens/s |
+| Same 10-turn agent contract — **Asym** (anchor-exact draft mode) | **73.3 hot / 73.1 median tokens/s** | — |
+| Same 10-turn agent contract — **Turbo** | **87.1 hot / 88.0 median tokens/s** (tool turns up to **161.8**) | 83.8 tokens/s |
+| Same 10-turn agent contract — **Ultra** | **91.5 hot / 88.4 median tokens/s** | — |
+| 14,392-token prompt with the model already loaded | 2,824–3,069 prefill tokens/s | 2,824–3,069 prefill tokens/s |
+| Cross-restart persistent prefix restore (~1.2K tokens from NVMe) | **1–2 ms** | — |
+| 470 new tokens appended to a reused context | 1.90–1.95 s to first output | 1.90–1.95 s |
 
 These measurements come from internal runs. [Benchmark protocol](BENCHMARK.md) · [Available data and measurement detail](results/README.md)
 

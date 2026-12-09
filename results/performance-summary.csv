@@ -6,3 +6,10 @@ append_470,EMBER,prefix_reused,first_output,s,1.90,1.95,observed_range
 append_470,nt-llama,prefix_reused,first_output,s,4.3,4.3,reported_value
 short_greedy_6_categories,EMBER,exact,decode,token/s,71.6,71.6,reported_mean
 short_greedy_6_categories,EMBER,Lite,decode,token/s,85.4,85.4,reported_mean
+tool_agent_dec2026,EMBER,exact,hot_decode,token/s,67.68,68.28,hot_and_median
+tool_agent_dec2026,EMBER,Asym,hot_decode,token/s,73.08,73.26,median_and_hot
+tool_agent_dec2026,EMBER,Turbo,hot_decode,token/s,87.05,88.02,hot_and_median
+tool_agent_dec2026,EMBER,Ultra,hot_decode,token/s,88.42,91.46,median_and_hot
+short_greedy_dec2026,EMBER,exact,decode,token/s,100.0,117.34,observed_range
+short_greedy_dec2026,EMBER,Turbo,decode,token/s,126.33,141.17,observed_range
+short_greedy_dec2026,EMBER,Ultra,decode,token/s,141.32,162.22,observed_range
